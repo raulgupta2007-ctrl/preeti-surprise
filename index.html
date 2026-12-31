@@ -1,82 +1,88 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy New Year, Chhota Don!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Preeti ❤️</title>
 <style>
-:root{--pink:#ffb5d2;--gold:#ffe6a6;--ink:#160f2b}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
-font-family:Georgia,'Times New Roman',serif;color:#fff;
-background:radial-gradient(circle at 15% 15%,#633b82 0,transparent 32%),
-radial-gradient(circle at 85% 80%,#8d315f 0,transparent 35%),
-linear-gradient(135deg,#100d29,#28133d 55%,#190f30)}
-.stars,.stars:before,.stars:after{position:fixed;inset:0;content:"";pointer-events:none;
-background-image:radial-gradient(2px 2px at 20% 30%,#fff 98%,transparent),
-radial-gradient(1px 1px at 70% 20%,#ffe7a6 98%,transparent),
-radial-gradient(2px 2px at 80% 65%,#fff 98%,transparent),
-radial-gradient(1px 1px at 35% 78%,#ffc5df 98%,transparent);
-background-size:240px 210px;animation:twinkle 4s ease-in-out infinite alternate}
-.stars:before{transform:translate(80px,50px);opacity:.6;animation-delay:1s}
-@keyframes twinkle{to{opacity:.3;transform:translateY(-8px)}}
-.card{position:relative;width:min(92vw,570px);padding:34px 27px 30px;text-align:center;
-border:1px solid #ffffff38;border-radius:28px;background:#ffffff12;
-box-shadow:0 22px 80px #0008;backdrop-filter:blur(12px);animation:appear 1s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.kicker{letter-spacing:4px;text-transform:uppercase;font:600 11px Arial,sans-serif;color:var(--gold)}
-h1{font-size:clamp(34px,8vw,53px);line-height:1.05;margin:13px 0 8px;color:#fff4fb;text-shadow:0 0 25px #ff9ac8}
-.name{font:700 clamp(22px,5vw,30px) Arial,sans-serif;color:var(--pink);margin:10px 0}
-.nickname{display:inline-block;border:1px solid #ffe6a680;border-radius:999px;padding:8px 15px;
-color:var(--gold);font:700 13px Arial,sans-serif;letter-spacing:1px}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#ffe6a6aa,transparent);margin:23px 0}
-.message{font-size:17px;line-height:1.7;color:#fff0f7}
-.message strong{color:var(--gold)}
-.sign{margin-top:22px;color:#ffc5df;font-style:italic;font-size:16px}
-button{margin-top:22px;border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(100deg,#ff9fc7,#ffd58d);
-color:#35162f;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 7px 22px #ff9fc744}
-button:active{transform:scale(.97)}
-#extra{display:none;margin:17px auto 0;color:#ffe6a6;font:600 14px Arial,sans-serif;line-height:1.5}
-.confetti{position:fixed;top:-15px;font-size:18px;animation:fall linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
-footer{font:11px Arial,sans-serif;color:#ffffff8a;margin-top:23px;letter-spacing:1px}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;text-align:center;color:white;
+ background:linear-gradient(135deg,#10002b,#3c096c,#7b2cbf);
+}
+canvas{position:fixed;inset:0;pointer-events:none}
+.card{
+ position:relative;z-index:2;width:90%;max-width:420px;
+ padding:35px 22px;border:1px solid #ffffff55;
+ border-radius:25px;background:#ffffff16;
+ backdrop-filter:blur(10px);
+ box-shadow:0 0 35px #e0aaff55;
+}
+h1{font-size:36px;color:#ffd6ff;text-shadow:0 0 15px #ff8cda}
+h2{color:#ffe5ec}
+p{font-size:17px;line-height:1.6}
+button{
+ border:0;border-radius:30px;padding:14px 23px;
+ background:#ff70a6;color:white;font-size:16px;
+ font-weight:bold;cursor:pointer;margin-top:12px;
+}
+.heart{position:fixed;bottom:-30px;animation:up 7s linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
 <body>
-<div class="stars"></div>
-<main class="card">
-  <div class="kicker">A little surprise just for you ✨</div>
-  <h1>Happy New Year<br>2027 🎆</h1>
-  <div class="name">Preeti Biswas ❤️</div>
-  <div class="nickname">AKA CHHOTA DON 😎</div>
-  <div class="rule"></div>
-  <div class="message">
-    Dear Chhota Don,<br><br>
-    Naye saal mein teri life khushiyon se bhari rahe,
-    tere saare dreams pure hon aur teri smile kabhi kam na ho. ❤️<br><br>
-    Teri nautanki, teri bakbak aur tera funny nature
-    hamesha aise hi bana rahe. 😂<br><br>
-    Bas ek request hai — 2027 mein bhi apni ye special
-    friendship aise hi maintain rakhna!<br><br>
-    <strong>Stay crazy, stay happy & keep shining! ✨</strong>
-  </div>
-  <button onclick="reveal()">One more thing… 💌</button>
-  <div id="extra">Official notice: Chhota Don ki bakbak aur dosti — dono lifetime valid hain! 😂❤️</div>
-  <div class="sign">One friendship, countless memories! 🥳</div>
-  <footer>MADE WITH GOOD VIBES • JUST FOR PREETI</footer>
-</main>
+<canvas id="fireworks"></canvas>
+<div class="card">
+<h1>Happy New Year 2027 ✨</h1>
+<h2>For Preeti ❤️</h2>
+<p>My Chhota Don 😎</p>
+<p>May this new year bring you endless happiness, beautiful memories and lots of reasons to smile.</p>
+<p>Thank you for being such a special friend. Stay happy, keep shining and never change! 💖</p>
+<button onclick="celebrate()">Open Your Surprise 🎁</button>
+<p id="message"></p>
+</div>
 <script>
-function reveal(){
- const e=document.getElementById('extra');
- e.style.display=e.style.display==='block'?'none':'block';
- for(let i=0;i<34;i++){
-  const s=document.createElement('span');s.className='confetti';
-  s.textContent=['✨','💖','🎉','⭐','🎊'][Math.floor(Math.random()*5)];
-  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(3+Math.random()*3)+'s';
-  s.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(s);
-  setTimeout(()=>s.remove(),6500);
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();onresize=resize;
+let particles=[];
+function burst(){
+ let x=Math.random()*canvas.width,y=Math.random()*canvas.height*.65;
+ for(let i=0;i<65;i++){
+  let a=Math.random()*Math.PI*2,s=Math.random()*4+1;
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70,
+  color:["#ff70a6","#ffd166","#ffffff","#c77dff"][i%4]});
  }
 }
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/70);
+  ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+ requestAnimationFrame(animate);
+}
+animate();setInterval(burst,900);
+function celebrate(){
+ for(let i=0;i<8;i++)setTimeout(burst,i*180);
+ document.getElementById("message").innerHTML=
+ "You deserve all the happiness in the world, Chhota Don! ❤️🎉";
+}
+setInterval(()=>{
+ let h=document.createElement("div");h.className="heart";
+ h.innerHTML=["❤️","💖","✨","💕"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(18+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},450);
 </script>
 </body>
 </html>
