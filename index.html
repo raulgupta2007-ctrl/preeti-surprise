@@ -4,185 +4,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Preeti ❤️</title>
+<title>Preeti - Happy New Year 2027 ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;overflow:hidden;
- font-family:Arial,sans-serif;text-align:center;color:white;
- background:linear-gradient(135deg,#10002b,#3c096c,#7b2cbf);
+* {
+  box-sizing: border-box;
 }
-.page{
- min-height:100vh;width:100%;display:flex;
- align-items:center;justify-content:center;padding:20px;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg,#10002b,#3c096c,#7b2cbf);
+  overflow-x: hidden;
 }
-.card{
- width:100%;max-width:430px;padding:28px 20px;
- border:1px solid #ffffff55;border-radius:25px;
- background:#ffffff18;backdrop-filter:blur(10px);
- box-shadow:0 0 35px #e0aaff55;
+
+#firstPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-h1{color:#ffd6ff;text-shadow:0 0 18px #ff70a6}
-p{font-size:17px;line-height:1.6}
-button{
- border:0;border-radius:30px;padding:15px 24px;
- background:#ff70a6;color:white;font-size:16px;
- font-weight:bold;margin-top:15px;cursor:pointer;
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 22px;
+  text-align: center;
+  border-radius: 25px;
+  border: 1px solid #ffffff66;
+  background: rgba(255,255,255,0.13);
+  box-shadow: 0 0 35px #e0aaff66;
+  backdrop-filter: blur(10px);
 }
-#second{
- display:none;position:fixed;inset:0;
- align-items:center;justify-content:center;
- overflow:hidden;
- background:linear-gradient(135deg,#03045e,#7209b7,#f72585);
+
+.main-title {
+  color: #ffd6ff;
+  font-size: 29px;
+  text-shadow: 0 0 15px #ff70a6;
 }
-.big{
- font-size:clamp(35px,10vw,65px);
- color:white;
- text-shadow:0 0 15px #ff70a6,0 0 35px #fff;
- animation:glow 1.5s infinite alternate;
+
+.card h2 {
+  color: #ffe5ec;
 }
-@keyframes glow{
- from{transform:scale(1)}
- to{transform:scale(1.08)}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.7;
 }
-.alien{
- position:absolute;left:-60px;
- animation:fly linear infinite;
- pointer-events:none;
+
+.surprise-button {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 100%;
+  padding: 17px 12px;
+  margin-top: 25px;
+  border: 2px solid white;
+  border-radius: 40px;
+  background: linear-gradient(90deg,#ff4d9d,#c77dff);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff70a6;
+  animation: buttonGlow 1.5s infinite alternate;
 }
-@keyframes fly{
- 0%{transform:translate(0,0) rotate(0deg)}
- 25%{transform:translate(30vw,25vh) rotate(90deg)}
- 50%{transform:translate(60vw,-15vh) rotate(180deg)}
- 75%{transform:translate(90vw,35vh) rotate(270deg)}
- 100%{transform:translate(110vw,-10vh) rotate(360deg)}
+
+@keyframes buttonGlow {
+  from {box-shadow: 0 0 10px #ff70a6;}
+  to {box-shadow: 0 0 30px #ff70a6;}
 }
-canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
-#first{position:relative;z-index:2}
- button{
- display:block !important;
- visibility:visible !important;
- opacity:1 !important;
- position:relative;
- z-index:10;
- width:100%;
- padding:18px;
- background:#ff70a6;
- color:white;
- border:2px solid white;
- border-radius:30px;
- font-size:18px;
- font-weight:bold;
- margin-top:20px;
+
+#secondPage {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg,#03045e,#7209b7,#f72585);
+}
+
+.surprise-content {
+  position: relative;
+  z-index: 4;
+  padding: 15px;
+}
+
+.new-year {
+  font-size: clamp(34px,9vw,65px);
+  color: white;
+  text-shadow: 0 0 15px #ff70a6,0 0 35px white;
+  animation: titleGlow 1.3s infinite alternate;
+}
+
+@keyframes titleGlow {
+  from {transform: scale(1);}
+  to {transform: scale(1.08);}
+}
+
+.year {
+  font-size: 55px;
+  color: #ffe066;
+  text-shadow: 0 0 25px #fff;
+}
+
+.alien {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation-name: alienMove;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes alienMove {
+  0% {transform: translate(-10vw,0) rotate(0deg);}
+  25% {transform: translate(25vw,25vh) rotate(90deg);}
+  50% {transform: translate(55vw,-15vh) rotate(180deg);}
+  75% {transform: translate(85vw,30vh) rotate(270deg);}
+  100% {transform: translate(115vw,-10vh) rotate(360deg);}
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 1;
+  pointer-events: none;
+  animation: heartFloat 7s linear forwards;
+}
+
+@keyframes heartFloat {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <canvas id="fireworks"></canvas>
 
-<section class="page" id="first">
-<div class="card">
-<h1>🎆 Happy New Year 2027 🎆</h1>
-<h2>Preeti Biswas ❤️</h2>
-<h3>Dear Chhota Don 😎</h3>
+<div id="firstPage">
+  <div class="card">
 
-<p>Naye saal mein tumhari life khushiyon se bhari rahe, tumhare saare dreams pure hon aur tumhari smile kabhi kam na ho. ❤️</p>
+    <h1 class="main-title">🎆 Happy New Year 2027 🎆</h1>
 
-<p>Tumhari nautanki, tumhari bakbak aur tumhara funny nature hamesha aise hi bana rahe. 😂</p>
+    <h2>Preeti Biswas ❤️</h2>
 
-<p>Bas ek request hai, 2027 mein bhi apni ye special friendship aise hi maintain rakhna.</p>
+    <h3>Dear Chhota Don 😎</h3>
 
-<p>Stay crazy, stay happy & keep shining! ✨</p>
+    <p>
+      Naye saal mein tumhari life khushiyon se bhari rahe,
+      tumhare saare dreams pure hon aur tumhari smile
+      kabhi kam na ho. ❤️
+    </p>
 
-<h3>Happy New Year, Chhota Don! 🥳</h3>
-<p><i>One friendship, countless memories! ❤️</i></p>
+    <p>
+      Tumhari nautanki, tumhari bakbak aur tumhara funny
+      nature hamesha aise hi bana rahe. 😂
+    </p>
 
-<button onclick="openSurprise()">Open Your Surprise 🎁</button>
+    <p>
+      Bas ek request hai, 2027 mein bhi apni ye special
+      friendship aise hi maintain rakhna.
+    </p>
+
+    <p>Stay crazy, stay happy & keep shining! ✨</p>
+
+    <h3>Happy New Year, Chhota Don! 🥳</h3>
+
+    <p><i>One friendship, countless memories! ❤️</i></p>
+
+    <button
+      class="surprise-button"
+      id="surpriseButton"
+      type="button"
+      onclick="openSurprise()">
+      Open Your Surprise 🎁
+    </button>
+
+  </div>
 </div>
-</section>
 
-<section id="second">
-<div style="position:relative;z-index:3;padding:15px">
-<h1 class="big">HAPPY NEW YEAR</h1>
-<h1 style="font-size:48px">2027 🎉</h1>
-<p style="font-size:23px">Preeti, this year is all yours! ❤️</p>
-<p style="font-size:24px">Keep smiling, Chhota Don! 👽</p>
+<div id="secondPage">
+
+  <div class="surprise-content">
+    <h1 class="new-year">HAPPY NEW YEAR</h1>
+    <div class="year">2027 🎉</div>
+    <h2>Preeti Biswas ❤️</h2>
+    <p style="font-size:23px;">Keep smiling, Chhota Don! 👽</p>
+    <p>May your year be full of happiness! ✨</p>
+  </div>
+
 </div>
-</section>
 
 <script>
-const canvas=document.getElementById("fireworks");
-const ctx=canvas.getContext("2d");
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
 
-function resize(){
- canvas.width=window.innerWidth;
- canvas.height=window.innerHeight;
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 }
-resize();
-window.addEventListener("resize",resize);
 
-let particles=[];
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
 
-function burst(){
- let x=Math.random()*canvas.width;
- let y=Math.random()*canvas.height*.7;
+let particles = [];
 
- for(let i=0;i<65;i++){
-  let a=Math.random()*Math.PI*2;
-  let s=Math.random()*4+1;
-  particles.push({
-   x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
-   life:70,
-   color:["#ff70a6","#ffd166","#ffffff","#c77dff"][i%4]
+function burst() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.65;
+
+  for (let i = 0; i < 55; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
+
+    particles.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 65,
+      color: ["#ff70a6","#ffd166","#ffffff","#c77dff"][i % 4]
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0,p.life / 65);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,3,0,Math.PI*2);
+    ctx.fill();
   });
- }
+
+  ctx.globalAlpha = 1;
+  particles = particles.filter(p => p.life > 0);
+
+  requestAnimationFrame(animateFireworks);
 }
 
-function animate(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
+animateFireworks();
 
- particles.forEach(p=>{
-  p.x+=p.vx;
-  p.y+=p.vy;
-  p.vy+=.025;
-  p.life--;
-  ctx.globalAlpha=Math.max(0,p.life/70);
-  ctx.fillStyle=p.color;
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,3,0,Math.PI*2);
-  ctx.fill();
- });
+let fireworksTimer = null;
+let heartsTimer = null;
 
- ctx.globalAlpha=1;
- particles=particles.filter(p=>p.life>0);
- requestAnimationFrame(animate);
+function openSurprise() {
+
+  document.getElementById("firstPage").style.display = "none";
+
+  const second = document.getElementById("secondPage");
+  second.style.display = "flex";
+
+  document.body.style.background = "#03045e";
+
+  for (let i = 0; i < 35; i++) {
+    const alien = document.createElement("div");
+
+    alien.className = "alien";
+    alien.textContent = "👽";
+
+    alien.style.top = Math.random() * 95 + "vh";
+    alien.style.left = "-60px";
+    alien.style.fontSize = (25 + Math.random() * 35) + "px";
+    alien.style.animationDuration = (5 + Math.random() * 8) + "s";
+    alien.style.animationDelay = (-Math.random() * 8) + "s";
+
+    second.appendChild(alien);
+  }
+
+  for (let i = 0; i < 15; i++) {
+    setTimeout(burst, i * 250);
+  }
+
+  if (!fireworksTimer) {
+    fireworksTimer = setInterval(burst, 900);
+  }
+
+  if (!heartsTimer) {
+    heartsTimer = setInterval(createHeart, 450);
+  }
 }
-animate();
 
-setInterval(burst,850);
+function createHeart() {
+  const heart = document.createElement("div");
 
-function openSurprise(){
- document.getElementById("first").style.display="none";
- document.getElementById("second").style.display="flex";
+  heart.className = "floating-heart";
+  heart.textContent = ["❤️","💖","💕","✨"][Math.floor(Math.random()*4)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (20 + Math.random()*20) + "px";
 
- for(let i=0;i<35;i++){
-  let alien=document.createElement("div");
-  alien.className="alien";
-  alien.innerHTML="👽";
+  document.body.appendChild(heart);
 
-  alien.style.top=Math.random()*95+"vh";
-  alien.style.animationDuration=(5+Math.random()*8)+"s";
-  alien.style.animationDelay=(-Math.random()*8)+"s";
-  alien.style.fontSize=(25+Math.random()*35)+"px";
-
-  document.getElementById("second").appendChild(alien);
- }
-
- for(let i=0;i<20;i++){
-  setTimeout(burst,i*250);
- }
+  setTimeout(() => heart.remove(),7000);
 }
 </script>
+
 </body>
 </html>
