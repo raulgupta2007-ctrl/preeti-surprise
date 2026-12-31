@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, Chhota Don!</title>
+<style>
+:root{--pink:#ffb5d2;--gold:#ffe6a6;--ink:#160f2b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+font-family:Georgia,'Times New Roman',serif;color:#fff;
+background:radial-gradient(circle at 15% 15%,#633b82 0,transparent 32%),
+radial-gradient(circle at 85% 80%,#8d315f 0,transparent 35%),
+linear-gradient(135deg,#100d29,#28133d 55%,#190f30)}
+.stars,.stars:before,.stars:after{position:fixed;inset:0;content:"";pointer-events:none;
+background-image:radial-gradient(2px 2px at 20% 30%,#fff 98%,transparent),
+radial-gradient(1px 1px at 70% 20%,#ffe7a6 98%,transparent),
+radial-gradient(2px 2px at 80% 65%,#fff 98%,transparent),
+radial-gradient(1px 1px at 35% 78%,#ffc5df 98%,transparent);
+background-size:240px 210px;animation:twinkle 4s ease-in-out infinite alternate}
+.stars:before{transform:translate(80px,50px);opacity:.6;animation-delay:1s}
+@keyframes twinkle{to{opacity:.3;transform:translateY(-8px)}}
+.card{position:relative;width:min(92vw,570px);padding:34px 27px 30px;text-align:center;
+border:1px solid #ffffff38;border-radius:28px;background:#ffffff12;
+box-shadow:0 22px 80px #0008;backdrop-filter:blur(12px);animation:appear 1s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.kicker{letter-spacing:4px;text-transform:uppercase;font:600 11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(34px,8vw,53px);line-height:1.05;margin:13px 0 8px;color:#fff4fb;text-shadow:0 0 25px #ff9ac8}
+.name{font:700 clamp(22px,5vw,30px) Arial,sans-serif;color:var(--pink);margin:10px 0}
+.nickname{display:inline-block;border:1px solid #ffe6a680;border-radius:999px;padding:8px 15px;
+color:var(--gold);font:700 13px Arial,sans-serif;letter-spacing:1px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#ffe6a6aa,transparent);margin:23px 0}
+.message{font-size:17px;line-height:1.7;color:#fff0f7}
+.message strong{color:var(--gold)}
+.sign{margin-top:22px;color:#ffc5df;font-style:italic;font-size:16px}
+button{margin-top:22px;border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(100deg,#ff9fc7,#ffd58d);
+color:#35162f;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 7px 22px #ff9fc744}
+button:active{transform:scale(.97)}
+#extra{display:none;margin:17px auto 0;color:#ffe6a6;font:600 14px Arial,sans-serif;line-height:1.5}
+.confetti{position:fixed;top:-15px;font-size:18px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+footer{font:11px Arial,sans-serif;color:#ffffff8a;margin-top:23px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="card">
+  <div class="kicker">A little surprise just for you ✨</div>
+  <h1>Happy New Year<br>2027 🎆</h1>
+  <div class="name">Preeti Biswas ❤️</div>
+  <div class="nickname">AKA CHHOTA DON 😎</div>
+  <div class="rule"></div>
+  <div class="message">
+    Dear Chhota Don,<br><br>
+    Naye saal mein teri life khushiyon se bhari rahe,
+    tere saare dreams pure hon aur teri smile kabhi kam na ho. ❤️<br><br>
+    Teri nautanki, teri bakbak aur tera funny nature
+    hamesha aise hi bana rahe. 😂<br><br>
+    Bas ek request hai — 2027 mein bhi apni ye special
+    friendship aise hi maintain rakhna!<br><br>
+    <strong>Stay crazy, stay happy & keep shining! ✨</strong>
+  </div>
+  <button onclick="reveal()">One more thing… 💌</button>
+  <div id="extra">Official notice: Chhota Don ki bakbak aur dosti — dono lifetime valid hain! 😂❤️</div>
+  <div class="sign">One friendship, countless memories! 🥳</div>
+  <footer>MADE WITH GOOD VIBES • JUST FOR PREETI</footer>
+</main>
+<script>
+function reveal(){
+ const e=document.getElementById('extra');
+ e.style.display=e.style.display==='block'?'none':'block';
+ for(let i=0;i<34;i++){
+  const s=document.createElement('span');s.className='confetti';
+  s.textContent=['✨','💖','🎉','⭐','🎊'][Math.floor(Math.random()*5)];
+  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(3+Math.random()*3)+'s';
+  s.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6500);
+ }
+}
+</script>
+</body>
+</html>
